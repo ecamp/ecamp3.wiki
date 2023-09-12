@@ -3,9 +3,9 @@ It is very important to create automated tests for the code we write. This helps
 ## Running tests
 
 The tests are run automatically on every pull request and on every branch that we work on. You can also run them locally on your computer, once you have the [application up and running](https://github.com/ecamp/ecamp3#want-to-help):
-* API: `docker-compose exec php composer test`
-* Frontend: `docker-compose exec frontend npm run test:unit`
-* Print service: `docker-compose exec print npm run test`
+* API: `docker compose exec php composer test`
+* Frontend: `docker compose exec frontend npm run test:unit`
+* Print service: `docker compose exec print npm run test`
 * End-to-end tests: `docker run -v $PWD:/e2e -w /e2e --network host cypress/included:12.14.0`
 
 ## Writing tests
