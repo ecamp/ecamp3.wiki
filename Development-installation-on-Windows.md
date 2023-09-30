@@ -53,6 +53,30 @@ cd ecamp3
 ```
 In case git is not preinstalled, run `sudo apt-get update && sudo apt-get install git`
 
+## Git
+> :warning: WSL and Git on Windows may cause CRLF issues
+
+Git on Windows is normally set with the config core.autocrlf=true.
+This checks out all files as CRLF and pushes the ones that used to be LF as LF files.
+If you run linters or anything inside a Dockercontainer they will most likely override those CRLF files to LF since the container is run on Linux which uses LF. 
+This should not break anything but it is kind of inconvenient to have all the files listed as changed. It's recommended to set autoCRLF to false in the git options of WSL and clone over wsl.
+Try executing the following command in wsl:
+```console
+git config --global core.autocrlf false
+```
+If you continue to have issues with this then find all config files for git on Windows (there may be up to 3),
+and setting everywhere the following settings:
+```.gitconfig
+[core]
+autocrlf = false
+eol = lf
+filemode = false
+```
+and/or Add this to a .gitattributes file at the root level
+```.gitattibutes 
+* text=auto eol=lf
+```
+
 ## Run docker for the first time
 The simplest way to jump-start all containers is by running docker compose:
 ```console
