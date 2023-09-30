@@ -97,7 +97,7 @@ VS Code has a vast number of extensions that support your development experience
 
 Syntax highlighting and code completion:
 * VueJS tooling: [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur)
-* PHP code completion: [PHP IntelliSense](https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-intellisense)  
+* PHP code completion: [PHP IntelliSense](https://marketplace.visualstudio.com/items?itemName=zobo.php-intellisense)  
 PHP is required as executable on Ubuntu: run `sudo apt-get update && sudo apt-get install php && sudo apt-get install php-sqlite3`  
 Also, as recommended by the extension it's recommend to disable the VS Code built-in PHP suggestions in Settings under `Extensions`->`PHP`->`Suggest: Basic`
 
