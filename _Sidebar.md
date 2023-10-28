@@ -8,6 +8,7 @@
   * [Observability](Observability)
 * [Domain Object Model](domain-object-model)
 * [API](api)
+* [Design](design)
 * [Localization and translations](localization-and-translations)
 * Architecture
   * [Frontend](architecture-frontend)
