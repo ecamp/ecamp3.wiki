@@ -36,6 +36,8 @@ helm upgrade ingress-nginx ingress-nginx \
 ```
 
 As soon as centralized logging is implemented:
+
+```shell
 cat << 'EOF' | tee -a nginx-values.yaml
 controller:
   metrics:
@@ -75,6 +77,7 @@ helm upgrade --install ingress-nginx ingress-nginx \
              --repo https://kubernetes.github.io/ingress-nginx \
              --values nginx-values.yaml
 rm nginx-values.yaml 
+```
 
 ### DNS
 You can either set up the DNS records for your deployment manually, or you can install external-dns in the cluster, which has the ability to talk to many DNS providers via their APIs and automatically set up the necessary DNS records for the ingresses defined in the cluster. E.g. we use Cloudflare for DNS, so we installed external-dns as follows:
