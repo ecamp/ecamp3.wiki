@@ -33,7 +33,48 @@ helm upgrade ingress-nginx ingress-nginx \
 --set controller.metrics.enabled=true \
 --set-string controller.podAnnotations."prometheus\.io/scrape"="true" \
 --set-string controller.podAnnotations."prometheus\.io/port"="10254"
-``` 
+```
+
+As soon as centralized logging is implemented:
+cat << 'EOF' | tee -a nginx-values.yaml
+controller:
+  metrics:
+    enabled: true
+  podAnnotations:
+    "prometheus.io/scrape": "true"
+    "prometheus.io/port": "10254"
+  config:
+    log-format-escape-json: true
+    log-format-upstream: |
+      {
+        "timestamp": "$time_iso8601",
+        "requestID": "$req_id",
+        "proxyUpstreamName": "$proxy_upstream_name",
+        "proxyAlternativeUpstreamName": "$proxy_alternative_upstream_name",
+        "upstreamStatus": $upstream_status,
+        "upstreamAddr": "$upstream_addr",
+        "httpRequest": {
+          "requestMethod": "$request_method",
+          "requestUrl": "$host$request_uri",
+          "status": $status,
+          "requestSize": "$request_length",
+          "responseSize": "$upstream_response_length",
+          "userAgent": "$http_user_agent",
+          "remoteIp": "$remote_addr",
+          "referer": "$http_referer",
+          "request_time_seconds": $upstream_response_time,
+          "protocol": "$server_protocol"
+        }
+      }
+
+EOF
+
+helm upgrade --install ingress-nginx ingress-nginx \
+             --namespace ingress-nginx \
+             --create-namespace \
+             --repo https://kubernetes.github.io/ingress-nginx \
+             --values nginx-values.yaml
+rm nginx-values.yaml 
 
 ### DNS
 You can either set up the DNS records for your deployment manually, or you can install external-dns in the cluster, which has the ability to talk to many DNS providers via their APIs and automatically set up the necessary DNS records for the ingresses defined in the cluster. E.g. we use Cloudflare for DNS, so we installed external-dns as follows:
