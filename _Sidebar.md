@@ -10,7 +10,7 @@
 * [API](api)
 * [Design](design)
 * [Localization and translations](localization-and-translations)
-* Architecture
+* [Architecture](architecture)
   * [Frontend](architecture-frontend)
   * [Backend](architecture-backend)
 * [Testing guide](testing-guide)
