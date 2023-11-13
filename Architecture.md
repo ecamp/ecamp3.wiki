@@ -23,7 +23,7 @@ The **API** itself (and its OpenAPI documentation page) is reachable publicly on
 The API is provided by our **backend** service (in the [api](https://github.com/ecamp/ecamp3/tree/devel/api) directory in this repo), implemented in PHP using the framework [API Platform](https://api-platform.com/), which itself is based on the PHP framework [Symfony](https://symfony.com/) and the [Doctrine ORM](https://www.doctrine-project.org/). The API is served by a [caddy reverse proxy](https://caddyserver.com/), which is just a simple FPM webserver.
 There are only a handful of translated strings in the backend, for all emails sent out by eCamp v3 as well as for some server side validation messages.
 
-For **PDF printing**, we are still evaluating two[browserless](https://www.browserless.io/) completely different tech stacks, exposed to the user as Print Layout #1 and Print Layout #2.
+For **PDF printing**, we are still evaluating two completely different tech stacks, exposed to the user as Print Layout #1 and Print Layout #2.
 
 **Print Layout #1** (which we also call nuxt print, code in the [print](https://github.com/ecamp/ecamp3/tree/devel/print) directory in this repo) renders the PDF on the server, by generating a HTML page in a server-side [Nuxt](https://nuxt.com/) app, and then converting this HTML page to PDF using a headless chrome browser called [browserless](https://www.browserless.io/), which also runs on the server. Nuxt is a Vue.js framework, so this is implemented in JavaScript and Vue.js, similar to the frontend.
 
