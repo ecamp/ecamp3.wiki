@@ -1,5 +1,5 @@
 * [Home](home)
-  * [Contribute](home-contribute)
+  * [Contribute](Contribute)
     * [Schema migrations](Schema-migrations)
 * [Installation](installation)
   * [Development on Linux](Development-install-on-linux)
