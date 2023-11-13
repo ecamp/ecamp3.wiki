@@ -1,6 +1,6 @@
 <img align="right" src="https://github.com/ecamp/ecamp3/assets/7566995/2fc87bdf-1ba4-4200-862a-55ea9ba5c514" alt="eCamp v3 architecture" />
 
-eCamp v3 is made up of several parts or services, each responsible for a specific set of tasks within the application.
+eCamp v3 is made up of several parts or services, each responsible for a specific set of tasks within the application. ([image source](https://github.com/ecamp/ecamp3/assets/7566995/ac97e138-5d03-4d7e-a5de-2575034d13b5))
 
 The **landing page** https://ecamp3.ch is maintained in a separate repository, and implemented using [Astro](https://astro.build/) and hosted separately from the rest of the application on [Netlify](https://www.netlify.com/).
 
