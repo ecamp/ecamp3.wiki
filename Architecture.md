@@ -1,4 +1,4 @@
-<img align="right" src="https://github.com/ecamp/ecamp3/assets/7566995/55b45fa2-1b13-45c1-aed9-c8967a3bddba" alt="eCamp v3 architecture" />
+<img align="right" src="https://github.com/ecamp/ecamp3/assets/7566995/a9f4725e-4b6b-4afd-b4ac-4208933d1283" alt="eCamp v3 architecture" />
 
 eCamp v3 is made up of several parts or services, each responsible for a specific set of tasks within the application.
 
