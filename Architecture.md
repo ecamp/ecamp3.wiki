@@ -9,9 +9,12 @@ All displayed text in the frontend is translatable via [vue-i18n](https://kazupo
 
 The frontend itself cannot store any user data, and can be seen as only a visual representation of the user's camps. All the camp data is retrieved from and stored into our separate backend service via an API. The frontend **interacts with the API** using a custom library called [hal-json-vuex](https://github.com/ecamp/hal-json-vuex). Using this library looks a little like this:
 ```js
-this.camp.motto // retrieves the motto property of the camp
-this.camp.$patch({ motto: 'Pirates' }) // changes the motto of the camp to 'Pirates'
-this.activity.category().color // retrieves the color of the activity, given by its related category (e.g. LS, LA, LP)
+// retrieve the motto property of the camp
+this.camp.motto
+// change the motto of the camp to 'Pirates'
+this.camp.$patch({ motto: 'Pirates' })
+// retrieve the color of the activity, given by its related category (e.g. LS, LA, LP)
+this.activity.category().color
 ```
 On the last line, the hal-json-vuex library internally checks whether the activity's category has already been loaded from the API, and if so it uses a cached version of the category. This is one of many convenience features implemented in hal-json-vuex.
 
