@@ -1,8 +1,8 @@
 We use branches that point to a commit which should be deployed.
 Currently we have the following branches, which point to environments:
-* [devel](https://github.com/ecamp/ecamp3/tree/devel) (main branch of the repo), deployed with [continuous-deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/continuous-deployment.yml) to https://dev.ecamp3.ch
-* [staging](https://github.com/ecamp/ecamp3/tree/staging), deployed with [deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/deployment.yml) to https://staging.ecamp3.ch
-* [prod](https://github.com/ecamp/ecamp3/tree/prod) deployed with [deployment.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/deployment.yml) to https://app.ecamp3.ch
+* [devel](https://github.com/ecamp/ecamp3/tree/devel) (main branch of the repo), deployed with [deployment-devel.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/deployment-devel.yml) to https://dev.ecamp3.ch
+* [staging](https://github.com/ecamp/ecamp3/tree/staging), deployed with [deployment-stage-prod.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/deployment-stage-prod.yml) to https://staging.ecamp3.ch
+* [prod](https://github.com/ecamp/ecamp3/tree/prod) deployed with [deployment-stage-prod.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/deployment-stage-prod.yml) to https://app.ecamp3.ch
 
 Devel is automatically deployed every 30 minutes, if there has been any change on the devel branch.
 To deploy a new version to the staging or prod environments, we create a PR from devel to staging, or from staging to prod.
