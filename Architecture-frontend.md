@@ -1,4 +1,4 @@
-The frontend of eCamp3 is written in [Vue.js](https://vuejs.org/), using the [Vuetify](https://vuetifyjs.com/en/) library which contains many pre-built Material Design components. This way we are able to quickly develop new pages, while still sharing a consistent style across the whole application.
+The frontend of eCamp v3 is written in [Vue.js](https://vuejs.org/), using the [Vuetify](https://vuetifyjs.com/en/) library which contains many pre-built Material Design components. This way we are able to quickly develop new pages, while still sharing a consistent style across the whole application.
 
 ### Folder structure
 
@@ -116,7 +116,7 @@ Be aware that the data might still be loading when you first read it. While a ne
 ```
 
 ### Writing data to the API
-Once you have data from the API in the frontend, you might need to write some changes back. eCamp3 currently offers 3 options to change data:
+Once you have data from the API in the frontend, you might need to write some changes back. eCamp v3 currently offers 3 options to change data:
 * POST requests to create new entries
 * PATCH requests to change existing entries
 * DELETE requests to remove entries
