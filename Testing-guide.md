@@ -13,7 +13,7 @@ The tests are run automatically on every pull request and on every branch that w
 
 Generally, we should write a test every time we fix a bug, and every time we implement or change code which could conceivably break in the future. So, for a trivial getter and setter, we might not need a test. But as soon as the getter does more than just return a variable, it might be worth it to write a unit test for it.
 
-Since the different services of eCamp3 use different technologies and programming languages, each service has its own infrastructure for testing. That's why we have separate guides for writing API tests (TODO), [frontend tests](frontend-testing) and end-to-end tests (TODO).
+Since the different services of eCamp v3 use different technologies and programming languages, each service has its own infrastructure for testing. That's why we have separate guides for writing API tests (TODO), [frontend tests](frontend-testing) and end-to-end tests (TODO).
 
 There are also different types of tests.
 
