@@ -4,7 +4,7 @@ _(deutsche Übersetzung weiter unten)_
 
 Here we show you how you can install eCamp on your computer for development.
 
-If you only want to use eCamp, we strongly recommend to use the existing version on [https://ecamp.pfadiluzern.ch](https://ecamp.pfadiluzern.ch), or to [apply](https://ecamp3.ch) for access to the closed beta version.
+If you only want to use eCamp, we strongly recommend to use the existing (old) version on [https://ecamp.pfadiluzern.ch](https://ecamp.pfadiluzern.ch), or use the [official version](https://app.ecamp3.ch).
 
 In case you have problems during the installation, something doesn't work or you need further assistance or explanations, feel free to open a [discussion](https://github.com/ecamp/ecamp3/discussions) on GitHub.
 
@@ -32,14 +32,14 @@ git clone https://github.com/ecamp/ecamp3.git && cd ecamp3
 ```
 
 ## Start the Docker containers
-The eCamp3 repository contains a docker-compose.yml file, which describes all the Docker containers needed for running eCamp.
+The ecamp3 repository contains a docker-compose.yml file, which describes all the Docker containers needed for running eCamp.
 
 You can install and start the application using a single command:
 ```
 docker compose up
 ```
 
-This requires an internet connection and can take several minutes, because all third-party software which eCamp relies on needs to be downloaded. Once things have settled down, eCamp v3 is running on your computer. You can visit [http://localhost:3000](http://localhost:3000), register or log in using the automatically created user `test@example.com` / `test`. The backend, which retrieves data for the website from the database, can be found at [http://localhost:3000/api](http://localhost:3000/api). Emails which your local eCamp3 copy sends are not really delivered, but are instead collected in MailHog at [http://localhost:3000/mail](http://localhost:3000/mail).
+This requires an internet connection and can take several minutes, because all third-party software which eCamp relies on needs to be downloaded. Once things have settled down, eCamp v3 is running on your computer. You can visit [http://localhost:3000](http://localhost:3000), register or log in using the automatically created user `test@example.com` / `test`. The backend, which retrieves data for the website from the database, can be found at [http://localhost:3000/api](http://localhost:3000/api). Emails which your local eCamp v3 copy sends are not really delivered, but are instead collected in MailHog at [http://localhost:3000/mail](http://localhost:3000/mail).
 
 Congratulations, you did it!
 
@@ -88,14 +88,14 @@ git clone https://github.com/ecamp/ecamp3.git && cd ecamp3
 ```
 
 ## Docker container starten
-Das eCamp3 Repository enthält ein docker-compose.yml File, welches die benötigten Docker containers beschreibt.
+Das ecamp3 Repository enthält ein docker-compose.yml File, welches die benötigten Docker containers beschreibt.
 
 Du kannst die ganze Applikation mit einem Befehl installieren und starten:
 ```
 docker compose up
 ```
 
-Das braucht eine Internetverbindung und kann einige Minuten dauern, da alle Software von anderen Herstellern die eCamp benötigt noch heruntergeladen werden muss. Wenn sich das ganze beruhigt hat, läuft eCamp v3 auf deinem Computer. Du kannst es unter [http://localhost:3000](http://localhost:3000) aufrufen, dich registrieren oder dich mit dem automatisch erstellten User `test@example.com` / `test` einloggen. Das Backend, welches die Daten für die Webseite aus der Datenbank holt, kannst du unter [http://localhost:3000/api](http://localhost:3000/api) anschauen. E-Mails, welche dein lokales eCamp3 versendet, werden nicht wirklich ausgeliefert, sondern landen alle im MailHog unter [http://localhost:3000/mail](http://localhost:3000/mail).
+Das braucht eine Internetverbindung und kann einige Minuten dauern, da alle Software von anderen Herstellern die eCamp benötigt noch heruntergeladen werden muss. Wenn sich das ganze beruhigt hat, läuft eCamp v3 auf deinem Computer. Du kannst es unter [http://localhost:3000](http://localhost:3000) aufrufen, dich registrieren oder dich mit dem automatisch erstellten User `test@example.com` / `test` einloggen. Das Backend, welches die Daten für die Webseite aus der Datenbank holt, kannst du unter [http://localhost:3000/api](http://localhost:3000/api) anschauen. E-Mails, welche dein lokales eCamp v3 versendet, werden nicht wirklich ausgeliefert, sondern landen alle im MailHog unter [http://localhost:3000/mail](http://localhost:3000/mail).
 
 Gratuliere. Du hast es geschafft!
 
