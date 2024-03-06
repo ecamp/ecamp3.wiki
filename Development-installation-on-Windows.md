@@ -96,7 +96,7 @@ Open another browser tab and navigate to http://localhost:3001. You'll see the r
 
 In case you want to register a new account in your local eCamp, the registration email (and all other emails) are not sent out to the actual recipients, but rather end up in mailhog. You can view all of these emails at http://localhost:3007.
 
-Congratulations 🎊 eCamp3 is running and you can start exploring & coding.
+Congratulations 🎊 eCamp v3 is running and you can start exploring & coding.
 
 # Setting up the IDE
 You can use any editor to change the source-code. However, for serious development you probably want to use an IDE at some point. We can strongly recommend VS Code as it
