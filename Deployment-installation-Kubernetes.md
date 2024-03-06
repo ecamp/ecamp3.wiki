@@ -125,7 +125,7 @@ Connect with the user doadmin to your cluster to set the privileges.
 Make sure you are connected to $DATABASE when granting the privileges on SCHEMA public.
 
 ### Deploying ecamp3 to the cluster
-eCamp3 comes with a helm chart, which can be thought of like a package that is installed using `apt` or `npm` or `composer`, but for installing software on a kubernetes cluster. The helm chart is based on the [one coming with API platform](https://github.com/api-platform/api-platform/tree/main/helm/api-platform), but was extended to include all the services that ecamp3 consists of.
+ecamp3 comes with a helm chart, which can be thought of like a package that is installed using `apt` or `npm` or `composer`, but for installing software on a kubernetes cluster. The helm chart is based on the [one coming with API platform](https://github.com/api-platform/api-platform/tree/main/helm/api-platform), but was extended to include all the services that ecamp3 consists of.
 
 First, you will have to get the chart to your computer. Since at this time we don't publish the chart to any helm repository, you will have to clone the GitHub repository which includes the chart, and go to the chart:
 ```bash
@@ -157,7 +157,7 @@ helm upgrade --install \
 
 To re-deploy the same instance with just some adaptations to some `--set` values, you can also run e.g. `helm upgrade --reuse-values --set deployedVersion=1.2.1 ecamp3 .`
 
-To deploy another copy of eCamp3, just change the deployment name (`ecamp3` on the last line).
+To deploy another copy of ecamp3, just change the deployment name (`ecamp3` on the last line).
 
 There are lots of other configuration values you can change. For a full list, refer to [values.yaml](https://github.com/ecamp/ecamp3/tree/devel/.helm/ecamp3/values.yaml).
 
