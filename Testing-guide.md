@@ -7,7 +7,14 @@ The tests are run automatically on every pull request and on every branch that w
 * Frontend: `docker compose exec frontend npm run test:unit`
 * Print service: `docker compose exec print npm run test`
 * Client-side PDF service: `docker compose exec pdf npm run test:unit`
-* End-to-end tests: `docker run -v $PWD:/e2e -w /e2e --network host cypress/included:12.14.0`
+* End-to-end tests: `docker run -v $PWD/e2e:/e2e -w /e2e --network host cypress/included:12.14.0`
+
+### Running just a single test or single test file
+* API: `docker compose exec php composer test -- tests/Api/Categories/CreateCategoryTest.php` runs a single test file
+* Frontend: `docker compose exec frontend npm run test:unit auth` runs all test files containing `auth` in the filename
+* Print service: `docker compose exec print npm run test package` runs all test files containing `package` in the filename
+* Client-side PDF service: `docker compose exec pdf npm run test:unit renderer` runs all test files containing `renderer` in the filename
+* End-to-end tests: `docker run -v $PWD/e2e:/e2e -w /e2e --network host cypress/included:12.14.0 --spec specs/login.cy.js` runs a single test file
 
 ## Writing tests
 
