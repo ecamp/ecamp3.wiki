@@ -13,6 +13,7 @@
 * [Architecture](architecture)
   * [Frontend](architecture-frontend)
   * [Backend](architecture-backend)
+  * [Cache](API-cache)
 * [Testing guide](testing-guide)
   * API testing (TBD)
   * [Frontend testing](frontend-testing)
