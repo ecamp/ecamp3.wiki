@@ -100,6 +100,9 @@ Update
         "href": "/linked_children/3"
       }
     ],
+    "linkedSubresources": {
+      "href": "/items/1/linked_subresources"
+    },
     "embeddedParent": {
       "href": "/embedded_parents/4"
     },
@@ -139,17 +142,21 @@ Update
 }
 ```
 
+A GET request on /items/1 will include the following change tags:
+
 | Request      | Response cache tags                                                                                                                                                                                               |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| GET /items/1 | /items/1<br>/items/1#linkedParent<br>/items/1#linkedChildren<br>/items/1#embeddedParent<br>/items/1#embeddedChildren<br>/embedded_parents/4<br>/embedded_children/5<br> /embedded_children/5#embeddedGrandchildren |
+| GET /items/1 | 1<br>1#linkedParent<br>1#linkedChildren<br>1#embeddedParent<br>1#embeddedChildren<br>4<br>5<br> 5#embeddedGrandchildren |
+
+- Note, that 1#linkedSubresources is not included. This href is static and will never change, not matter whether subresources are added or removed. This only works with the new uriTemplate feature from api-platform. When using our own link substitution in `RelatedCollectionLinkNormalizer`, the cache tag for this relation would still be included.
 
 | Request                                                            | Purged tags <br>(in bold tag which matches the cache tags from above)         | Comment                                                                                                                           |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| PATCH /linked_parents/2<br>{ stringProperty: "dummy" }             | /linked_parents/2                                                             | Only reponses where /linked_parents/2 is directly embedded are purged.<br><br>The cached reponse of "GET /items/1" is still valid |
-| PATCH /linked_children/3<br>{ parent: "/items/10" }                | /linked_children/3<br>**/items/1#linkedChildren**<br>/items/10#linkedChildren | "GET /items/1" is properly purged                                                                                                 |
-| POST /linked_children<br>{ parent: "/items/1" }                    | /linked_children<br>**/items/1#linkedChildren**                               | "GET /items/1" is properly purged                                                                                                 |
-| PATCH /embedded_parents/4<br>{ dummyProperty: "dummy" }            | **/embedded_parents/4**                                                       | "GET /items/1" is properly purged                                                                                                 |
-| POST /items<br>{ embeddedParent: "/embeddedParents/4"}             | /items<br>/embeddedParents/4#children                                         | "GET /items/1" is still valid, because the children property was not serialized on the embeddedParent entity                      |
-| POST /embedded_grandchildren<br>{ parent: "/embedded_children/5" } | /embedded_grandchildren<br>**/embedded_children/5#embeddedGrandchildren**     | "GET /items/1" is properly purged                                                                                                 |
+| PATCH /linked_parents/2<br>{ stringProperty: "dummy" }             | 2                                                             | Only reponses where /linked_parents/2 is directly embedded are purged.<br><br>The cached reponse of "GET /items/1" is still valid |
+| PATCH /linked_children/3<br>{ parent: "/items/10" }                | 3<br>**1#linkedChildren**<br>10#linkedChildren | "GET /items/1" is properly purged                                                                                                 |
+| POST /linked_children<br>{ parent: "/items/1" }                    | /linked_children<br>**1#linkedChildren**                               | "GET /items/1" is properly purged                                                                                                 |
+| PATCH /embedded_parents/4<br>{ dummyProperty: "dummy" }            | **4**                                                       | "GET /items/1" is properly purged                                                                                                 |
+| POST /items<br>{ embeddedParent: "/embeddedParents/4"}             | /items<br>4#children                                         | "GET /items/1" is still valid, because the children property was not serialized on the embeddedParent entity                      |
+| POST /embedded_grandchildren<br>{ parent: "/embedded_children/5" } | /embedded_grandchildren<br>**5#embeddedGrandchildren**     | "GET /items/1" is properly purged                                                                                                 |
 |                                                                    |                                                                               |                                                                                                                                   |
 
