@@ -56,3 +56,100 @@ In addition to the sidecars, the deployment configuration includes the following
 
 ## Caveats
 Invalidation of cache tags only works, when data operation (CRUD) is being done via API. For the unlikely case, that data is changed manually directly on the database, affected cache tags need to be purged manually (or ban complete cache alternatively).
+
+# Cache Tag Logic
+
+Also see this [rejected PR](https://github.com/api-platform/core/pull/5650) on api-platform/core for a description on why the api-platform default cache tag logic is flawed.
+
+## Cache Tag compilation
+
+During serialization, cache tags are compiled via the implemented TagCollector class.
+- Entity IDs are included in the cache tags for each entity which is fully embedded in the response (=requested item + embedded entities / subentities; or items of a collection in case of a collection request). The response is purged from the cache in case of any change to any of these entities.
+
+- For each relation property, exactly 1 cache tag is added in the format "{id}#{property}". Also for xToMany relations, only 1 cache tag is included and not 1 cache tag per referenced entity. The response is purged from cache in case the composition of this relation changes (changing the referenced entity; or adding/deleting entities from a xToMany relation)
+
+## Purging
+Post/Create
+- all GetCollection operations, the new item belongs to
+- all related objects, from the related objects side (=does't purge the related object, if the relation is unidirectional)
+
+Drop/Delete
+- the ID of the deleted item itself
+- all GetCollection operations the item belonged to
+- all related objects, from the related objects side (=does't purge the related object, if the relation is unidirectional)
+
+Update
+- the ID of the item itself
+- related objects of changed relations only, from the related objects side (=does't purge the related object, if the relation is unidirectional)
+
+
+## Example
+
+
+```json
+{
+  "_links": {
+    "self": {
+      "href": "/items/1"
+    },
+    "linkedParent": {
+      "href": "/linked_parents/2"
+    },
+    "linkedChildren": [
+      {
+        "href": "/linked_children/3"
+      }
+    ],
+    "embeddedParent": {
+      "href": "/embedded_parents/4"
+    },
+    "embeddedChildren": [
+      {
+        "href": "/embedded_children/5"
+      }
+    ]
+  },
+  "_embedded": {
+    "embeddedParent": {
+      "_links": {
+        "self": {
+          "href": "/embedded_parents/4"
+        }
+      },
+      "dummyProperty": "",
+      "id": 4
+    },
+    "embeddedChildren": [
+      {
+        "_links": {
+          "self": {
+            "href": "/embedded_children/5"
+          },
+          "embeddedGrandchildren": []
+        },
+        "_embedded": {
+          "embeddedGrandchildren": []
+        },
+        "dummyProperty": "",
+        "id": 5
+      }
+    ]
+  },
+  "id": 1
+}
+```
+
+| Request      | Response cache tags                                                                                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GET /items/1 | /items/1<br>/items/1#linkedParent<br>/items/1#linkedChildren<br>/items/1#embeddedParent<br>/items/1#embeddedChildren<br>/embedded_parents/4<br>/embedded_children/5<br> /embedded_children/5#embeddedGrandchildren |
+
+| Request                                                            | Purged tags <br>(in bold tag which matches the cache tags from above)         | Comment                                                                                                                           |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| PATCH /linked_parents/2<br>{ stringProperty: "dummy" }             | /linked_parents/2                                                             | Only reponses where /linked_parents/2 is directly embedded are purged.<br><br>The cached reponse of "GET /items/1" is still valid |
+| PATCH /linked_children/3<br>{ parent: "/items/10" }                | /linked_children/3<br>**/items/1#linkedChildren**<br>/items/10#linkedChildren | "GET /items/1" is properly purged                                                                                                 |
+| POST /linked_children<br>{ parent: "/items/1" }                    | /linked_children<br>**/items/1#linkedChildren**                               | "GET /items/1" is properly purged                                                                                                 |
+| PATCH /embedded_parents/4<br>{ dummyProperty: "dummy" }            | **/embedded_parents/4**                                                       | "GET /items/1" is properly purged                                                                                                 |
+| POST /items<br>{ embeddedParent: "/embeddedParents/4"}             | /items<br>/embeddedParents/4#children                                         | "GET /items/1" is still valid, because the children property was not serialized on the embeddedParent entity                      |
+| POST /embedded_grandchildren<br>{ parent: "/embedded_children/5" } | /embedded_grandchildren<br>**/embedded_children/5#embeddedGrandchildren**     | "GET /items/1" is properly purged                                                                                                 |
+|                                                                    |                                                                               |                                                                                                                                   |
+
