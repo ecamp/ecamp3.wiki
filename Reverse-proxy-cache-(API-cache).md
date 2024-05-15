@@ -3,11 +3,21 @@ Pull request https://github.com/ecamp/ecamp3/pull/3610 introduces a reverse prox
 [Work in progress]
 
 # General concept
-[TO DO: describe general concept]
 
-Currently, only a limited number of endpoints has caching enabled.
+## What's the purpose
+HTTP reverse proxy sits in front of the application and caches HTTP responses. Originally, this was mostly used for static content. However, with a smart invalidation mechanism in the application, HTTP caches can also be used for dynamic data.
 
-[To do: include link to code, where the list of enabled endpoints can be seen]
+## Cache tags & surrogate keys
+Most HTTP caches implement the invalidation with surrogate keys (specific implementation of cache tags).
+
+This recording ([Take your Http caching to the next level with xkey & Fastly](https://www.youtube.com/watch?v=WkowkUoc5Uo)) is a bit older (2018) but provides a good and simple overview of how cache tags work. The presentation is based on varnish with xkey (=Surrogate keys) and Symfony FOSHttpCache.
+
+### Current implementation
+
+- Only API calls in haljson-format are potentially cached. Everything else bypasses the cache (`return(pass)`).
+- Currently, only a limited number of endpoints has caching enabled. [To do: include link to code, where the list of enabled endpoints can be seen]
+- Both JWT cookies are part of the cache key (=hash). This means, every user (more specifically: every login) has its own cache data. Cache is currently not shared between users.
+- The cache tag logic is different than the one shipped by default from api-platform/core. See last section for a detailed explanation of the cache tag logic.
 
 # Test cache during local development
 When using http://localhost:3000 during local development, Varnish is bypassed, which means all API responses are coming directly from API platform (uncached).
