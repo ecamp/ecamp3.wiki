@@ -6,6 +6,7 @@
   * [Development on Windows + WSL 2](Development-installation-on-Windows)
   * [Deployment on Kubernetes](Deployment-installation-Kubernetes)
   * [Observability](Observability)
+  * [Operations](
 * [Domain Object Model](domain-object-model)
 * [API](api)
 * [Design](design)
