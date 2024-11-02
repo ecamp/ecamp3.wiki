@@ -93,6 +93,14 @@ GRANT ALL PRIVILEGES ON SCHEMA public TO "$USER";
 Connect with the user doadmin to your cluster to set the privileges.
 Make sure you are connected to $DATABASE when granting the privileges on SCHEMA public.
 
+#### Connection Pooling
+
+The small databases of digital ocean we use don't have enough connections to run 4 api instances at once.
+Thus we needed to use "Connection Pools" to manage the available connections for the many api instances (and their workers).
+You first need to create a connection pool in the digital ocean ui. We used a pool size of 11 and the pool mode of "Transaction".
+We also set the "User privileges override" setting.
+Then you need to use connection pools connection details instead of the connection details of the db directly.
+
 ### Deploying ecamp3 to the cluster
 ecamp3 comes with a helm chart, which can be thought of like a package that is installed using `apt` or `npm` or `composer`, but for installing software on a kubernetes cluster. The helm chart is based on the [one coming with API platform](https://github.com/api-platform/api-platform/tree/main/helm/api-platform), but was extended to include all the services that ecamp3 consists of.
 
