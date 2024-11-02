@@ -12,6 +12,6 @@ For the fast-forward action to work, we need the repository secret FAST_FORWARD_
 "Fine grained personal access token" which is attached to a person (currently @BacLuc).  
 This token can be revoked by the organization here: https://github.com/organizations/ecamp/settings/personal-access-tokens-onboarding  
 For this token we need to set an expiry date, the lifespan maximum is 1 year.  
-The current token will expire at 2023-10-28.  
+The current token will expire at 2025-11-03.  
 You can create such a token here: https://github.com/settings/tokens?type=beta, and the organization needs to approve the token then here:
 https://github.com/organizations/ecamp/settings/personal-access-tokens-onboarding.
