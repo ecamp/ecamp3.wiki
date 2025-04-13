@@ -19,34 +19,10 @@ Probably, your hosting provider will give you access to a kubernetes dashboard. 
 We use Cloudflare for SSL termination, but you can [set up cert-manager](https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nginx-ingress-with-cert-manager-on-digitalocean-kubernetes) to use a let's encrypt certificate.
 
 ### Ingress
-In order to expose container ports on the internet, we need a so-called ingress controller in our cluster. The ingress controller will constantly monitor the containers (and their ingress definitions) in the cluster, and act as a reverse proxy to distribute network requests to the correct containers. For our purposes, an nginx ingress controller works fine. If you haven't set one up in the previous section follow the [documentation](https://kubernetes.github.io/ingress-nginx/). We used a one-click deployment from digitalocean to set this up for us.
-
-Note: To upgrade the ingress-nginx installed in the cluster, either remove it and re-install it, or use the following command:
-```
-kubectl set image deployment/ingress-nginx-controller -n ingress-nginx controller=k8s.gcr.io/ingress-nginx/controller:v1.0.5@sha256:55a1fcda5b7657c372515fe402c3e39ad93aa59f6e4378e82acd99912fe6028d
-```
-
-```shell
-cat << 'EOF' | tee -a nginx-values.yaml
-controller:
-  metrics:
-    enabled: true
-  podAnnotations:
-    "prometheus.io/scrape": "true"
-    "prometheus.io/port": "10254"
-  config:
-    log-format-escape-json: true
-    log-format-upstream: {"timestamp":"$time_iso8601","requestID":"$req_id","proxyUpstreamName":"$proxy_upstream_name","proxyAlternativeUpstreamName":"$proxy_alternative_upstream_name","upstreamStatus":$upstream_status,"upstreamAddr":"$upstream_addr","httpRequest":{"requestMethod":"$request_method","requestUrl":"$host$request_uri","status":$status,"requestSize":"$request_length","responseSize":"$upstream_response_length","userAgent":"$http_user_agent","remoteIp":"$remote_addr","referer":"$http_referer","request_time_seconds":$upstream_response_time,"protocol":"$server_protocol"}}
-
-EOF
-
-helm upgrade --install ingress-nginx ingress-nginx \
-             --namespace ingress-nginx \
-             --create-namespace \
-             --repo https://kubernetes.github.io/ingress-nginx \
-             --values nginx-values.yaml
-rm nginx-values.yaml 
-```
+In order to expose container ports on the internet, we need a so-called ingress controller in our cluster. The ingress controller will constantly monitor the containers (and their ingress definitions) in the cluster, and act as a reverse proxy to distribute network requests to the correct containers. For our purposes, an nginx ingress controller works fine. If you haven't set one up in the previous section follow the [documentation](https://kubernetes.github.io/ingress-nginx/).
+We currently use a helm chart to deploy ingress-nginx into our clusters.
+The helm chart is called [ecamp3-ingress](../../tree/devel/.ops/ingress) and mostly depends on ingress-nginx, but also sets some configuration properties.
+It can be deployed using github actions, see: [Deploy ingress](../../actions/workflows/deploy-ingress.yml) and the workflow file [deploy-ingress.yml](../../tree/devel/.github/workflows/deploy-ingress.yml)
 
 ### DNS
 You can either set up the DNS records for your deployment manually, or you can install external-dns in the cluster, which has the ability to talk to many DNS providers via their APIs and automatically set up the necessary DNS records for the ingresses defined in the cluster. E.g. we use Cloudflare for DNS, so we installed external-dns as follows:
