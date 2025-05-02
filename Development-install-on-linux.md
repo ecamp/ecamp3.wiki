@@ -30,6 +30,8 @@ This can be done using the following command, if you are working on the console:
 git clone https://github.com/ecamp/ecamp3.git && cd ecamp3
 ```
 
+> :bulb: This command will download the code to your machine. If you plan on making changes to the code and contributing them back, please also follow the git setup instructions in [CONTRIBUTING.md](https://github.com/ecamp/ecamp3/blob/devel/CONTRIBUTING.md).
+
 ## Start the Docker containers
 The ecamp3 repository contains a docker-compose.yml file, which describes all the Docker containers needed for running eCamp v3.
 
@@ -85,6 +87,8 @@ Der entsprechende Befehl, falls du auf der Konsole arbeitest, sieht so aus:
 ```
 git clone https://github.com/ecamp/ecamp3.git && cd ecamp3
 ```
+
+> :bulb: Dieser Befehl lädt den Code auf deinen Computer herunter. Falls du vorhast, später auch mal Code-Änderungen zu contributen, befolge bitte zudem die Anleitung "Git einrichten" im [CONTRIBUTING_DE.md](https://github.com/ecamp/ecamp3/blob/devel/CONTRIBUTING_DE.md).
 
 ## Docker container starten
 Das ecamp3 Repository enthält ein docker-compose.yml File, welches die benötigten Docker containers beschreibt.
