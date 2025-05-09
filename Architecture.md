@@ -1,15 +1,13 @@
-> :warning: This page is slightly outdated, by now we also have a caching system.
+<img align="right" src="https://github.com/user-attachments/assets/e275347c-db62-40f1-b65f-60985c83e1e6" alt="eCamp v3 architecture" />
 
-<img align="right" src="https://github.com/ecamp/ecamp3/assets/7566995/4e4bd42a-3b8f-4740-a860-9e506f35dc7f" alt="eCamp v3 architecture" />
-
-eCamp v3 is made up of several parts or services, each responsible for a specific set of tasks within the application. ([image source](https://github.com/ecamp/ecamp3/assets/7566995/3515e724-a5e4-439f-8edd-b9fbba6a2683))
+eCamp v3 is made up of several parts or services, each responsible for a specific set of tasks within the application. ([image source](https://github.com/user-attachments/assets/9995661d-f47d-4b18-a0c0-7e770f614f22))
 
 The **landing page** https://ecamp3.ch is maintained in a separate repository, and implemented using [Astro](https://astro.build/) and hosted separately from the rest of the application on [Netlify](https://www.netlify.com/).
 
 The main user-facing application website which is visible when visiting https://app.ecamp3.ch is our **frontend** (in the [frontend](https://github.com/ecamp/ecamp3/tree/devel/frontend) directory in this repo). This service is written using [Vue.js](https://vuejs.org/) and the material design framework [Vuetify](https://vuetifyjs.com).
 All displayed text in the frontend is translatable via [vue-i18n](https://kazupon.github.io/vue-i18n/).
 
-The frontend itself cannot store any user data, and can be seen as only a visual representation of the user's camps. All the camp data is retrieved from and stored into our separate backend service via an API. The frontend **interacts with the API** using a custom library called [hal-json-vuex](https://github.com/ecamp/hal-json-vuex). Using this library looks a little like this:
+The frontend itself cannot store any camp data, and can be seen as only a visual representation of the user's camps. All the camp data is retrieved from and stored into our separate backend service via an API. The frontend **interacts with the API** using a custom library called [hal-json-vuex](https://github.com/ecamp/hal-json-vuex). Using this library looks a little like this:
 ```js
 // retrieve the motto property of the camp
 this.camp.motto
@@ -21,6 +19,8 @@ this.activity.category().color
 On the last line, the hal-json-vuex library internally checks whether the activity's category has already been loaded from the API, and if so it uses a cached version of the category. This is one of many convenience features implemented in hal-json-vuex.
 
 The **API** itself (and its OpenAPI documentation page) is reachable publicly on the internet, at https://app.ecamp3.ch/api. Of course, in order to retrieve or edit any relevant data, you need to be logged in. The easiest way to do that is to log in in the frontend, and then visit the API. The API follows the [HAL JSON](https://datatracker.ietf.org/doc/html/draft-kelly-json-hal) standard. In this format, the API responses allow easy traversal of relations such as from each activity to its respective category, as seen above. Also, in HAL JSON we use so-called URIs instead of IDs whereever practical. An example URI of a camp could look like this: `https://app.ecamp3.ch/api/camps/af8f0169b185`, so it just describes a complete API endpoint, instead of just a context-less ID.
+
+We have a **varnish** caching service (config is in the [api/docker/varnish](https://github.com/ecamp/ecamp3/tree/devel/api/docker/varnish) directory in this repo) in front of the API, which helps to reduce the load and the request duration for a few select API endpoints.
 
 The API is provided by our **backend** service (in the [api](https://github.com/ecamp/ecamp3/tree/devel/api) directory in this repo), implemented in PHP using the framework [API Platform](https://api-platform.com/), which itself is based on the PHP framework [Symfony](https://symfony.com/) and the [Doctrine ORM](https://www.doctrine-project.org/). The API is served by a [caddy reverse proxy](https://caddyserver.com/), which is just a simple FPM webserver.
 There are only a handful of translated strings in the backend, for all emails sent out by eCamp v3 as well as for some server side validation messages.
