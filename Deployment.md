@@ -18,7 +18,7 @@ https://github.com/organizations/ecamp/settings/personal-access-tokens-onboardin
 
 For auto-generating the description of the staging or prod deployment PRs, you can use the following command:
 ```bash
-git fetch --all && echo 'Includes the following non-renovate PRs:' && git log origin/staging..origin/devel --merges --first-parent --perl-regexp --author='^((?!renovate\[bot\]).*)' | grep "Merge pull request" | awk '{print "- "$4}' | tac
+echo 'Includes the following non-renovate PRs:' && git log origin/prod..origin/devel --merges --first-parent --perl-regexp --grep='from ecamp/renovate/' --invert-grep | grep "Merge pull request" | awk '{print "- "$4}' | tac
 ```
 
 
