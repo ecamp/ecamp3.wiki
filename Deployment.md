@@ -16,5 +16,11 @@ The current token will expire at 2025-11-03.
 You can create such a token here: https://github.com/settings/tokens?type=beta, and the organization needs to approve the token then here:
 https://github.com/organizations/ecamp/settings/personal-access-tokens-onboarding.
 
+For auto-generating the description of the staging or prod deployment PRs, you can use the following command:
+```bash
+git fetch --all && echo 'Includes the following non-renovate PRs:' && git log origin/staging..origin/devel --merges --first-parent --perl-regexp --author='^((?!renovate\[bot\]).*)' | grep "Merge pull request" | awk '{print "- "$4}' | tac
+```
+
+
 ## Observability
 We have a grafana instance running at https://prod-grafana.ecamp3.ch with GitHub login. Grafana login is in the KeePass file.
