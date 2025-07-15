@@ -139,6 +139,11 @@ kubectl rollout restart deployment ecamp3-dev-frontend
 helm delete ecamp3-pr1234
 ```
 
+#### Replace the KUBECONFIG secret
+
+1. The KUBECONFIG secret for the dev cluster is defined at the repository level. This is on purpose that you can access it without specifying an environment in the pipeline.
+2. The secret value ***MUST NOT*** end with a newline. Else redirecting it into the ~/.kube/config file does not work.
+
 #### Locally reproduce an error which only happens on the deployment
 See the dedicated documentation page on this [topic](debugging-locally-reproducing-production-error).
 
