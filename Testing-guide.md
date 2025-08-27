@@ -10,6 +10,8 @@ The tests are run automatically on every pull request and on every branch that w
 * End-to-end tests: `docker compose --profile e2e run --rm e2e`
 * End-to-end tests (open UI): `docker compose --profile e2e run --rm --entrypoint "cypress open --project /e2e" e2e`
 
+> :warning: Before being able to open the end-to-end tests UI, if you are on Linux or Mac OS, you have to run `xhost local:root` (once per computer restart). If you are on a Mac, you might need to additionally install `brew cask install xquartz` first and then restart your computer (and then run the xhost command again).
+
 ### Running just a single test or single test file
 * API: `docker compose exec api composer test -- tests/Api/Categories/CreateCategoryTest.php` runs a single test file
 * Frontend: `docker compose exec frontend npm run test:unit auth` runs all test files containing `auth` in the filename
