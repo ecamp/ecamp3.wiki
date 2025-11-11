@@ -11,4 +11,4 @@ This token needs the following permissions on the ecamp3 repository:
 - deployments: read-write
 - environments: read-write
 
-The token is currently attached to the [ecampbot](https://github.com/ecampbot) user.
+The Personal Access Token user must be organisation admin, thus we cannot use the campbot user.
