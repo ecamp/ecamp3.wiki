@@ -20,6 +20,7 @@
   * [Frontend testing](frontend-testing)
   * E2E testing (TBD)
 * [Deployment](deployment)
+  * Feature branch deployment (feature-branch-deployment)
 * Debugging
   * [Locally reproducing a production error](debugging-locally-reproducing-production-error)
   * [Importing a database dump locally](debugging-importing-a-database-dump-locally)
