@@ -9,7 +9,7 @@ To deploy a new version to the staging or prod environments, we create a PR from
 After the checks ran through and the required approvals are given, we use the [fast-forward.yml](https://github.com/ecamp/ecamp3/blob/devel/.github/workflows/fast-forward.yml) action by adding a comment with the content: '/fast-forward'.
 
 For the fast-forward action to work, we need the repository secret FAST_FORWARD_TOKEN which contains a
-"Fine grained personal access token" which is attached to a person (currently @BacLuc).  
+"Fine grained personal access token" which is attached to the [ecamp @ecampbot](https://github.com/ecampbot) account.  
 This token can be revoked by the organization here: https://github.com/organizations/ecamp/settings/personal-access-tokens-onboarding  
 For this token we need to set an expiry date, the lifespan maximum is 1 year.  
 The current token will expire at 2025-11-03.  
