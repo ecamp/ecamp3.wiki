@@ -13,7 +13,7 @@ psql -U ecamp3 --host localhost --port 5432 ecamp3dev < /path/to/dump.sql
 
 As password, enter `ecamp3`
 
-There might be some errors due to indexes and foreign keys which are already present in your database. You can safely ignore these.
+There might be some errors due to roles which do not exist or indexes and foreign keys which are already present in your database. You can safely ignore these.
 
 If you need to log in as another user, you can safely reset the password and receive the reset email at http://localhost:3000/mail.
 
