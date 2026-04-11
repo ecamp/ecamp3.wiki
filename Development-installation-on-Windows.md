@@ -89,12 +89,12 @@ Open Docker Desktop Dashboard from the Windows tray icon. You should find an ove
 
 ### Run application
 Open your preferred browser and navigate to http://localhost:3000. The ecamp3 frontend is loading. Login with
-* user: `test-user`
+* email: `test@example.com`
 * password: `test`
 
-Open another browser tab and navigate to http://localhost:3001. You'll see the root point of the backend API.
+Open another browser tab and navigate to http://localhost:3000/api. You'll see the root point of the backend API.
 
-In case you want to register a new account in your local eCamp, the registration email (and all other emails) are not sent out to the actual recipients, but rather end up in mailhog. You can view all of these emails at http://localhost:3007.
+In case you want to register a new account in your local eCamp, the registration email (and all other emails) are not sent out to the actual recipients, but rather end up in mailhog. You can view all of these emails at http://localhost:3000/mail.
 
 Congratulations 🎊 eCamp v3 is running and you can start exploring & coding.
 
@@ -109,7 +109,7 @@ You can use any editor to change the source-code. However, for serious developme
 
 2. Run VS Code directly from Ubuntu:
 ```console
-cd backend
+cd api
 code .
 ```
 This will fire up VS Code on Windows but remotely connected to your code directory on Ubuntu. Check the green WSL status box in the bottom-left corner. For mote details see https://code.visualstudio.com/docs/remote/wsl.
@@ -178,7 +178,7 @@ Check: https://github.com/ecamp/ecamp3/blob/devel/CONTRIBUTING.md
 # Test & debug your code
 See our [testing guides](testing-guide).
 
-## Debugging Backend / PHP
+## Debugging API / PHP
 
 ## Postman Setup (or use Swagger)
 
